@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Legs Akimbo: 100 metres of regret</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #bfe3f2; overscroll-behavior: none;
+    font-family: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; color: #1c2b4a;
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 14px; right: 14px; display: flex;
+    justify-content: space-between; align-items: flex-start; pointer-events: none; }
+  #dist { font-size: clamp(30px, 6vw, 52px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  #sub { font-size: 15px; margin-top: 2px; }
+  #again { pointer-events: auto; font: inherit; font-weight: 700; min-height: 44px; padding: 0 16px; border-radius: 22px;
+    border: 2px solid #1c2b4a; background: #fff; color: inherit; }
+  #pads { position: fixed; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom)); padding: 0 12px;
+    display: flex; justify-content: space-between; gap: 10px; pointer-events: none; }
+  .pair { display: flex; gap: 10px; }
+  .pad { pointer-events: auto; touch-action: none; width: min(21vw, 112px); height: clamp(64px, 12vh, 96px); border-radius: 16px;
+    border: 3px solid #1c2b4a; background: #fff; color: #1c2b4a; font: inherit; font-size: 26px; font-weight: 800; line-height: 1; padding: 0; }
+  .pad small { display: block; font-size: 12px; font-weight: 600; margin-top: 5px; }
+  .pad.on { background: #c8102e; color: #fff; transform: translateY(3px); }
+  #card { position: fixed; left: 50%; top: 76px; transform: translateX(-50%); width: min(420px, calc(100vw - 32px)); text-align: center;
+    background: #fffef8; border: 3px solid #1c2b4a; border-radius: 18px; padding: 14px 18px; pointer-events: none; }
+  #card h1 { margin: 0 0 6px; font-size: 25px; line-height: 1.15; }
+  #card p { margin: 4px 0; font-size: 16px; line-height: 1.35; }
+  #card[hidden] { display: none; }
+  @media (max-height: 460px) { #card { top: 8px; padding: 8px 14px; } #card h1 { font-size: 20px; } #card p { font-size: 14px; margin: 2px 0; } .pad { height: 60px; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><div><div id="dist">0.0 m</div><div id="sub"></div></div><button id="again">Restart (R)</button></div>
+<div id="card" role="status"></div>
+<div id="pads">
+  <div class="pair"><button class="pad" data-k="q">Q<small>thighs</small></button><button class="pad" data-k="w">W<small>thighs</small></button></div>
+  <div class="pair"><button class="pad" data-k="o">O<small>calves</small></button><button class="pad" data-k="p">P<small>calves</small></button></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
