@@ -22,7 +22,14 @@ The clock starts on the first press. It is a fall when the head, torso or hands 
 
 Hint: Q with O, then W with P, a bit over half a second each, letting go briefly between.
 
+## Names and high scores
+
+Type a name to start. The Scores button shows the top ten and lets someone else play.
+Each name keeps its best run. Scores stay in that browser and are not shared between devices.
+
 ## Files
+
+- `scores.js`: high score rules (localStorage keys `legs-akimbo-scores` and `legs-akimbo-name`). Tests in `test/scores.test.js`.
 
 - `sim.js`: physics and rules. No DOM, no randomness, fixed 1/60 s tick. Difficulty numbers are in `TUNE`.
 - `main.js`: input, loop, screens, best distance (localStorage key `legs-akimbo-best`).

@@ -1,1 +1,1 @@
-{ "name": "ragdoll-poc", "private": true, "type": "module", "scripts": { "test": "node --test test/sim.test.js", "search": "node test/search.js" } }
+{ "name": "ragdoll-poc", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.js", "search": "node test/search.js" } }

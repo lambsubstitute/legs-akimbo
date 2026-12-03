@@ -30,17 +30,36 @@
   #card h1 { margin: 0 0 6px; font-size: 25px; line-height: 1.15; }
   #card p { margin: 4px 0; font-size: 16px; line-height: 1.35; }
   #card[hidden] { display: none; }
+  #btns { display: flex; gap: 8px; }
+  #btns button, #panel button { pointer-events: auto; font: inherit; font-weight: 700; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 2px solid #1c2b4a; background: #fff; color: inherit; }
+  #panel { position: fixed; inset: 0; overflow: auto; touch-action: pan-y; display: flex; padding: 14px; background: #1c2b4a99; }
+  #panel[hidden] { display: none; }
+  #panel form { margin: auto; width: min(400px, 100%); background: #fffef8; border: 3px solid #1c2b4a; border-radius: 18px; padding: 18px; text-align: center; }
+  #panel h1 { margin: 0 0 10px; font-size: 28px; } #panel h2 { margin: 18px 0 4px; font-size: 18px; }
+  #panel label { display: block; font-weight: 700; margin-bottom: 6px; }
+  #name { width: 100%; font: inherit; font-size: 20px; text-align: center; padding: 10px; border: 2px solid #1c2b4a; border-radius: 12px; user-select: text; -webkit-user-select: text; }
+  #panel #go { width: 100%; margin-top: 10px; background: #c8102e; color: #fff; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } td { padding: 4px 8px; text-align: left; border-top: 1px solid #1c2b4a33; } td:last-child { text-align: right; }
+  tr.me { background: #ffd23f88; font-weight: 800; }
+  @media (max-width: 420px) { #again, #btns button { padding: 0 10px; font-size: 13px; } }
   @media (max-height: 460px) { #card { top: 8px; padding: 8px 14px; } #card h1 { font-size: 20px; } #card p { font-size: 14px; margin: 2px 0; } .pad { height: 60px; } }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud"><div><div id="dist">0.0 m</div><div id="sub"></div></div><button id="again">Restart (R)</button></div>
+<div id="hud"><div><div id="dist">0.0 m</div><div id="sub"></div></div><div id="btns"><button id="menu">Scores</button><button id="again">Restart (R)</button></div></div>
 <div id="card" role="status"></div>
 <div id="pads">
   <div class="pair"><button class="pad" data-k="q">Q<small>thighs</small></button><button class="pad" data-k="w">W<small>thighs</small></button></div>
   <div class="pair"><button class="pad" data-k="o">O<small>calves</small></button><button class="pad" data-k="p">P<small>calves</small></button></div>
 </div>
+<div id="panel"><form id="form" autocomplete="off">
+  <h1>Legs Akimbo</h1>
+  <label for="name">Who is running?</label>
+  <input id="name" maxlength="12" placeholder="Your name" enterkeyhint="go" autocomplete="off" spellcheck="false">
+  <button id="go" type="submit">Run</button>
+  <h2>High scores</h2><div id="table"></div>
+</form></div>
 <script type="module" src="main.js"></script>
 <!-- Visitor counts (GoatCounter: no cookies, no personal data). It ignores file:// and localhost, so local copies and test runs aren't counted. -->
 <script data-goatcounter="https://lambsubstitute.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

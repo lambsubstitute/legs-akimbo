@@ -42,7 +42,7 @@ export function draw(g, s, v) {
     if (m < 0 || m > GOAL) continue;
     g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(X(m) - 1, groundY, 2, m % 5 ? 8 : 16);
     if (m % 5 === 0) { g.fillStyle = WHITE; g.font = '700 14px sans-serif'; g.fillText(`${m} m`, X(m), groundY + 26); }
-    if (m % 10 === 4) { g.fillStyle = WHITE; g.font = `700 ${Math.round(0.17 * k)}px sans-serif`; g.fillText(SIGNS[(m - 4) / 10], X(m), groundY - 0.25 * k); }
+    if (m % 10 === 4) { g.fillStyle = WHITE; g.font = `700 ${Math.round(0.17 * k)}px sans-serif`; g.fillText(m === 4 && v.name ? `GO ON, ${v.name.toUpperCase()}` : SIGNS[(m - 4) / 10], X(m), groundY - 0.25 * k); }
   }
   if (v.best > 0.5 && v.best < GOAL) flag(g, X(v.best), groundY, k);
   post(g, X(0), groundY, k, 'START'); post(g, X(GOAL), groundY, k, 'FINISH');
